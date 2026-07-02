@@ -1,0 +1,280 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIÁVEIS (Edite as cores e espaçamentos aqui)
+   ========================================================================== */
+:root {
+    /* Paleta de Tons Pastel (Azul Bebê e Rosa Claro) */
+    --color-bg-light: #f4f8fa;
+    --color-blue-baby: #d2e7f7;
+    --color-pink-light: #fcdad7;
+    --color-pink-accent: #f7a8a0;
+    --color-text-dark: #2c3e50; /* Garantindo contraste WCAG AA sobre os tons pastel */
+    --color-white: #ffffff;
+
+    /* Tipografia */
+    --font-heading: "Century Schoolbook", Georgia, serif;
+    --font-body: Garamond, "Baskerville Old Face", serif;
+    --font-base-size: 100%; /* Base para controle de escala global */
+
+    /* Layout & Componentes */
+    --radius: 12px;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --transition-smooth: all 0.4s ease-in-out;
+}
+
+/* ==========================================================================
+   2. CONFIGURAÇÃO DE ALTO CONTRASTE (Acessibilidade)
+   ========================================================================== */
+body.high-contrast {
+    --color-bg-light: #000000;
+    --color-blue-baby: #000000;
+    --color-pink-light: #000000;
+    --color-pink-accent: #ffff00;
+    --color-text-dark: #ffffff;
+    --color-white: #000000;
+    border: 2px solid #ffff00;
+}
+
+body.high-contrast .accordion-header, 
+body.high-contrast .btn-primary,
+body.high-contrast .carousel-btn {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
+
+body.high-contrast .card-fruta {
+    border: 1px solid #ffffff;
+}
+
+/* ==========================================================================
+   3. ESTILOS GERAIS E RESETS
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-base-size);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Barra Acessibilidade */
+.a11y-toolbar {
+    background-color: var(--color-text-dark);
+    padding: var(--spacing-sm);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}
+
+.a11y-toolbar button {
+    background: transparent;
+    color: var(--color-white);
+    border: 1px solid var(--color-white);
+    padding: 4px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Cabeçalho */
+.main-header {
+    background-color: var(--color-blue-baby);
+    padding: var(--spacing-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--color-text-dark);
+    font-weight: bold;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   4. LAYOUT RESPONSIVO (MOBILE-FIRST) & SEÇÕES
+   ========================================================================== */
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-blue-baby));
+    padding: 4rem var(--spacing-lg);
+    text-align: center;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-pink-accent);
+    color: var(--color-text-dark);
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: var(--radius);
+    margin-top: var(--spacing-md);
+    transition: var(--transition-smooth);
+}
+
+/* --- EDITE AS COLUNAS DO GRID AQUI --- */
+.frutas-section {
+    padding: var(--spacing-lg);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão Mobile: 1 Coluna */
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.card-fruta {
+    background-color: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--color-pink-accent);
+}
+
+/* Carrossel */
+.carousel-section {
+    background-color: var(--color-blue-baby);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--color-white);
+    border-radius: var(--radius);
+    padding: 2rem;
+}
+
+.carousel-slide {
+    display: none;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-pink-light);
+    border: none;
+    padding: var(--spacing-md);
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+/* Acordeão (FAQ) */
+.faq-section {
+    padding: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: var(--spacing-md);
+    background-color: var(--color-pink-light);
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.accordion-content {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-pink-light);
+}
+
+/* Rodapé */
+.main-footer {
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+/* ==========================================================================
+   5. ANIMAÇÕES (Scroll Reveal) & MEDIA QUERIES (Desktop)
+   ========================================================================== */
+
+/* Classes do Observer via JS */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Media Query para Tablets e Desktops */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    /* Modifique aqui para mudar a distribuição do grid de cards */
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 Colunas no Desktop */
+    }
+}

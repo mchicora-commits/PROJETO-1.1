@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Horta em Casa - Mirtilos e Morangos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="a11y-toolbar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-label="Alternar Modo de Alto Contraste">🌓 Alto Contraste</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Página Inicial - Horta de Frutas Vermelhas">🍓 Cultive Amor</a>
+            <nav class="main-nav" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="#frutas">Nossas Frutas</a></li>
+                    <li><a href="#carrossel-section">Galeria de Inspiração</a></li>
+                    <li><a href="#faq">Dúvidas Frequentes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section reveal">
+            <div class="hero-content">
+                <h1>Sua Horta de Mirtilos e Morangos</h1>
+                <p>Descubra o prazer de colher frutas vermelhas frescas, orgânicas e cheias de sabor diretamente no seu quintal ou apartamento.</p>
+                <a href="#frutas" class="btn-primary">Começar Agora</a>
+            </div>
+        </section>
+
+        <section id="frutas" class="frutas-section reveal" aria-labelledby="titulo-frutas">
+            <h2 id="titulo-frutas">O que você vai cultivar?</h2>
+            <div id="grid-frutas" class="grid-container">
+                </div>
+        </section>
+
+        <section id="carrossel-section" class="carousel-section reveal" aria-label="Galeria de fotos da horta">
+            <h2>Passo a Passo do Cultivo</h2>
+            <div class="carousel-container">
+                <div class="carousel-slider" id="carousel-slider" role="region" aria-live="polite">
+                    
+                    <div class="carousel-slide active" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                        <div class="slide-content">
+                            <h3>1. Escolha do Vaso</h3>
+                            <p>Morangos adoram vasos suspensos e mirtilos precisam de solos profundos e ácidos.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true">
+                        <div class="slide-content">
+                            <h3>2. Luz Solar Obrigatória</h3>
+                            <p>Garantir pelo menos 6 horas diárias de sol direto é o segredo para frutas bem doces.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true">
+                        <div class="slide-content">
+                            <h3>3. Rega Inteligente</h3>
+                            <p>Mantenha a terra sempre úmida, mas nunca encharcada para evitar o apodrecimento das raízes.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn prev" id="btn-prev" aria-label="Slide anterior">❮</button>
+                <button class="carousel-btn next" id="btn-next" aria-label="Próximo slide">❯</button>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section reveal" aria-labelledby="titulo-faq">
+            <h2 id="titulo-faq">Perguntas Frequentes</h2>
+            
+            <div class="accordion-group">
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="faq-1">
+                        Qual é a melhor época para plantar?
+                    </button>
+                    <div id="faq-1" class="accordion-content" hidden>
+                        <p>O outono e o início da primavera são ideais para plantar tanto morangos quanto mirtilos, permitindo que as raízes se estabeleçam sem o estresse do calor extremo.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="faq-2">
+                        Preciso de fertilizantes especiais?
+                    </button>
+                    <div id="faq-2" class="accordion-content" hidden>
+                        <p>Os mirtilos exigem solo ácido (pH entre 4.5 e 5.5). Use substratos específicos para plantas acidófilas e fertilizantes orgânicos como torta de mamona.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Cultive Amor - Horta Caseira de Frutas Vermelhas.</p>
+        <p>Desenvolvido com foco em UX e Acessibilidade Web.</p>
+    </footer>
+
+</body>
+</html>
